@@ -104,7 +104,7 @@ function migrate(raw: unknown): DbState | null {
       ...foods.map((f) => {
         const sf = seedFoods.get(f.id);
         return sf && !f.custom && !f.edited
-          ? { ...f, categoryId: sf.categoryId, aliases: sf.aliases, familyIds: sf.familyIds, classificationStatus: sf.classificationStatus, classificationNote: sf.classificationNote }
+          ? { ...f, nameHe: sf.nameHe, categoryId: sf.categoryId, aliases: sf.aliases, familyIds: sf.familyIds, classificationStatus: sf.classificationStatus, classificationNote: sf.classificationNote }
           : f;
       }),
       ...seed.foods.filter((f) => !have.has(f.id)),
