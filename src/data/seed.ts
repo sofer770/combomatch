@@ -112,6 +112,8 @@ const foods: SeedFood[] = [
   F('cherry', 'דובדבן', 'Cherry', 'cat_semi_fruit', ['semi_fruit'], '🍒', ['דובדבנים'], true),
   F('raspberry', 'פטל', 'Raspberry', 'cat_semi_fruit', ['semi_fruit'], '🔴', [], true),
   F('blueberry', 'אוכמניות', 'Blueberries', 'cat_semi_fruit', ['semi_fruit'], '🫐', ['אוכמנית'], true),
+  F('kiwi', 'קיווי', 'Kiwi', 'cat_semi_fruit', ['semi_fruit'], '🥝', ['קיוי', 'קיווים', 'קיוויים', 'קיווי זהוב'], false,
+    'קיווי לא מופיע במסמך השיטה ולא אצל שלטון. סווג כפרי חמצמץ (מתוק-חמוץ), באותו עיקרון שבו סווגו תותי שדה. טעון אישור בעל שיטת הבריאות הטבעית.'),
   F('apple', 'תפוח', 'Apple', 'cat_semi_fruit', ['semi_fruit'], '🍎', ['תפוחים', 'תפוח עץ'], true,
     'המסמך מזכיר "תפוח חמוץ" בפירות החמוצים. תפוח רגיל הוא פרי חמצמץ, והסיווג אושר ע״י בעל שיטת הבריאות הטבעית.'),
 
