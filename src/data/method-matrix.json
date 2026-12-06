@@ -1,5 +1,5 @@
 {
-  "version": "draft-17",
+  "version": "draft-18",
   "date": "2026-12-06",
   "source": "מהי שיטת צירופי המזון.docx + Shelton, The Hygienic System: Orthotrophy",
   "families": [
@@ -1111,54 +1111,54 @@
       "familyA": "fats",
       "familyB": "sweeteners",
       "level": "red",
-      "status": "inferred",
+      "status": "sourced",
       "explanation": "שלטון כותב שהחומצה שבדבש \"הופכת את שילובו עם מזונות אחרים ללא רצוי\". לגבי צירוף זה אין קביעה מפורשת.",
-      "source": "Shelton, Orthotrophy: Honey"
+      "source": "Shelton, Orthotrophy: Honey, לפי הכרעת בעל השיטה"
     },
     {
       "id": "green_veg__sweeteners",
       "familyA": "green_veg",
       "familyB": "sweeteners",
       "level": "red",
-      "status": "inferred",
+      "status": "sourced",
       "explanation": "שלטון כותב שהחומצה שבדבש \"הופכת את שילובו עם מזונות אחרים ללא רצוי\". לגבי צירוף זה אין קביעה מפורשת.",
-      "source": "Shelton, Orthotrophy: Honey"
+      "source": "Shelton, Orthotrophy: Honey, לפי הכרעת בעל השיטה"
     },
     {
       "id": "lettuce_celery__sweeteners",
       "familyA": "lettuce_celery",
       "familyB": "sweeteners",
       "level": "red",
-      "status": "inferred",
+      "status": "sourced",
       "explanation": "שלטון כותב שהחומצה שבדבש \"הופכת את שילובו עם מזונות אחרים ללא רצוי\". לגבי צירוף זה אין קביעה מפורשת.",
-      "source": "Shelton, Orthotrophy: Honey"
+      "source": "Shelton, Orthotrophy: Honey, לפי הכרעת בעל השיטה"
     },
     {
       "id": "neutral_veg__sweeteners",
       "familyA": "neutral_veg",
       "familyB": "sweeteners",
       "level": "red",
-      "status": "inferred",
+      "status": "sourced",
       "explanation": "שלטון כותב שהחומצה שבדבש \"הופכת את שילובו עם מזונות אחרים ללא רצוי\". לגבי צירוף זה אין קביעה מפורשת.",
-      "source": "Shelton, Orthotrophy: Honey"
+      "source": "Shelton, Orthotrophy: Honey, לפי הכרעת בעל השיטה"
     },
     {
       "id": "tomato__sweeteners",
       "familyA": "tomato",
       "familyB": "sweeteners",
       "level": "red",
-      "status": "inferred",
+      "status": "sourced",
       "explanation": "שלטון כותב שהחומצה שבדבש \"הופכת את שילובו עם מזונות אחרים ללא רצוי\". לגבי צירוף זה אין קביעה מפורשת.",
-      "source": "Shelton, Orthotrophy: Honey"
+      "source": "Shelton, Orthotrophy: Honey, לפי הכרעת בעל השיטה"
     },
     {
       "id": "sweeteners__sweeteners",
       "familyA": "sweeteners",
       "familyB": "sweeteners",
       "level": "green",
-      "status": "inferred",
+      "status": "sourced",
       "explanation": "שני ממתיקים טבעיים הם מאותה משפחה, ואין איסור על שילובם. עם זאת, מומלץ במתינות.",
-      "source": "Shelton, Orthotrophy: Honey"
+      "source": "Shelton, Orthotrophy: Honey, לפי הכרעת בעל השיטה"
     }
   ]
 }
