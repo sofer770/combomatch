@@ -108,8 +108,8 @@ const foods: SeedFood[] = [
     'מסווג כפרי מתוק בטבלאות סיווג הפירות (frugivorebiology.com ו-chuckrowtaichi.com).'),
   F('dragon_fruit', 'פיטאיה', 'Dragon fruit', 'cat_sweet_fruit', ['sweet_fruit'], '🐉', ['פיטהיה', 'דרגון פרוט', 'פרי הדרקון'], true,
     'מסווג כפרי מתוק בטבלת סוגי הפירות (frugivorebiology.com).'),
-  F('prickly_pear', 'סברס', 'Prickly pear', 'cat_sweet_fruit', ['sweet_fruit'], '🌵', ['צבר', 'צברים'], false,
-    'לא נמצא מקור שמסווג סברס. סווג כפרי מתוק כי הוא מתוק ודל חומצה. טעון אישור בעל שיטת הבריאות הטבעית.'),
+  F('prickly_pear', 'סברס', 'Prickly pear', 'cat_sweet_fruit', ['sweet_fruit'], '🌵', ['צבר', 'צברים'], true,
+    'סברס הוא פרי מתוק ודל חומצה. לפי הכרעת בעל שיטת הבריאות הטבעית (6.12.2026).'),
 
   // Semi-sour fruits
   F('papaya', 'פפאיה', 'Papaya', 'cat_semi_fruit', ['semi_fruit'], '🥭', ['פאפאיה'], true),
@@ -134,8 +134,8 @@ const foods: SeedFood[] = [
     'מסווג כפרי חמצמץ בשני מקורות (frugivorebiology.com, marktassi.wordpress.com).'),
   F('loquat', 'שסק', 'Loquat', 'cat_semi_fruit', ['semi_fruit'], '🟠', ['שסקים'], true,
     'שלטון מונה שסק בין פירות החומצה המאלית, יחד עם מנגו, פאפאיה ואגס, שהם פירות חמצמצים במסמך השיטה.'),
-  F('physalis', 'פיזליס', 'Physalis', 'cat_semi_fruit', ['semi_fruit'], '🟡', ['דובדבן כף', 'גולדנברי'], false,
-    'לא נמצא מקור שמסווג פיזליס. סווג כפרי חמצמץ כי טעמו מתוק-חמוץ. טעון אישור בעל שיטת הבריאות הטבעית.'),
+  F('physalis', 'פיזליס', 'Physalis', 'cat_semi_fruit', ['semi_fruit'], '🟡', ['דובדבן כף', 'גולדנברי'], true,
+    'פיזליס הוא פרי מתוק-חמוץ, כמו תותי שדה וקיווי. לפי הכרעת בעל שיטת הבריאות הטבעית (6.12.2026).'),
 
   // Sour fruits
   F('orange', 'תפוז', 'Orange', 'cat_sour_fruit', ['sour_fruit'], '🍊', ['תפוזים', 'קלמנטינה', 'מנדרינה'], true),
