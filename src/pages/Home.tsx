@@ -7,11 +7,13 @@ import { FoodForm } from '../components/FoodForm';
 import { FoodChip } from '../components/ui';
 import { resolveFoods, useDb, useFoodMap, useUi } from '../state/AppContext';
 import { InstallButton } from '../components/InstallButton';
+import { useIsAdmin } from '../useAdmin';
 
 export default function Home() {
   const db = useDb();
   const foodMap = useFoodMap();
   const { selection, setSelection, toggleFood, toast } = useUi();
+  const admin = useIsAdmin();
   const navigate = useNavigate();
   const [openCat, setOpenCat] = useState<string | null>(null);
   const [classify, setClassify] = useState<Food | null>(null);
@@ -77,7 +79,7 @@ export default function Home() {
         {unclassified.length > 0 && (
           <div role="alert" className="mt-3 rounded-xl bg-warn-soft px-4 py-3 text-sm">
             <strong>{unclassified.map((f) => f.nameHe).join(', ')}</strong> עדיין לא שויך למשפחת מזון, ולכן לא ניתן לבדוק איתו צירוף.{' '}
-            <button className="font-semibold text-leaf-dark underline" onClick={() => setClassify(unclassified[0])}>סווגו עכשיו</button>
+            {admin && <button className="font-semibold text-leaf-dark underline" onClick={() => setClassify(unclassified[0])}>סווגו עכשיו</button>}
           </div>
         )}
 

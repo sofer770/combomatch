@@ -146,11 +146,35 @@ export function browserStorage(): StorageLike {
 
 export type Listener = () => void;
 
-export function createStore(storage: StorageLike) {
+/**
+ * Regular users may not change the method's data: every load restores the built-in foods,
+ * families, categories and rules to the bundled version, and hides foods a user added earlier.
+ * Saved meals and history are kept. Only the owner's device (admin) keeps local edits.
+ */
+export function lockToMethod(s: DbState): DbState {
+  const seed = createSeedState();
+  const seedFoods = new Map(seed.foods.map((f) => [f.id, f]));
+  const have = new Set(s.foods.map((f) => f.id));
+  const seedFam = new Set(seed.families.map((f) => f.id));
+  const seedCat = new Set(seed.categories.map((c) => c.id));
+  return {
+    ...s,
+    categories: [...seed.categories, ...s.categories.filter((c) => !seedCat.has(c.id))],
+    families: [...seed.families, ...s.families.filter((f) => !f.builtIn && !seedFam.has(f.id))],
+    foods: [
+      ...s.foods.map((f) => seedFoods.get(f.id) ?? { ...f, active: false }),
+      ...seed.foods.filter((f) => !have.has(f.id)),
+    ],
+    rules: seed.rules,
+  };
+}
+
+export function createStore(storage: StorageLike, opts: { locked?: () => boolean } = {}) {
   let state: DbState = (() => {
     try {
       const raw = storage.getItem(STORAGE_KEY);
-      return (raw && migrate(JSON.parse(raw))) || createSeedState();
+      const loaded = (raw && migrate(JSON.parse(raw))) || createSeedState();
+      return opts.locked?.() ? lockToMethod(loaded) : loaded;
     } catch {
       return createSeedState();
     }

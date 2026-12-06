@@ -5,6 +5,7 @@ import { METHOD_SOURCE_DOC } from '../data/methodRules';
 import { ConfirmDialog, LEVEL_STYLE, Modal, PageTitle, VerificationTag } from '../components/ui';
 import { store, useDb, useUi } from '../state/AppContext';
 import { ExportDialog } from '../components/ExportDialog';
+import { useIsAdmin } from '../useAdmin';
 
 const LEVEL_HELP: Record<Level, string> = {
   green: 'שילוב מומלץ לפי כללי שיטת הבריאות הטבעית.',
@@ -16,6 +17,7 @@ const LEVEL_HELP: Record<Level, string> = {
 export default function Rules() {
   const db = useDb();
   const { toast } = useUi();
+  const admin = useIsAdmin();
   const rules = useMemo(() => store.effectiveRules(db), [db]);
   const index = useMemo(() => buildRuleIndex(rules), [rules]);
   const fams = useMemo(() => [...db.families].sort((a, b) => a.order - b.order), [db.families]);
@@ -120,7 +122,7 @@ export default function Rules() {
       {/* Matrix */}
       <section className="mt-6" aria-labelledby="matrix-title">
         <h2 id="matrix-title" className="mb-1 text-xl font-semibold">מטריצת הצירופים המלאה</h2>
-        <p className="mb-3 text-sm text-muted">לחצו על משבצת כדי לראות את ההסבר או לערוך את הכלל. סימון * = פרשנות שטעונה אימות.</p>
+        <p className="mb-3 text-sm text-muted">{admin ? 'לחצו על משבצת כדי לראות את ההסבר או לערוך את הכלל.' : 'לחצו על משבצת כדי לראות את ההסבר.'} סימון * = פרשנות שטעונה אימות.</p>
         <div className="card overflow-x-auto p-2">
           <table className="mx-auto border-separate border-spacing-1 text-sm">
             <thead>
@@ -173,14 +175,14 @@ export default function Rules() {
       <section className="mt-8" aria-labelledby="fam-title">
         <div className="mb-3 flex items-center justify-between">
           <h2 id="fam-title" className="text-xl font-semibold">משפחות המזון</h2>
-          <button className="btn-soft text-sm" onClick={() => setFamEdit('new')}>+ משפחה חדשה</button>
+          {admin && <button className="btn-soft text-sm" onClick={() => setFamEdit('new')}>+ משפחה חדשה</button>}
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {fams.map((f) => (
             <article key={f.id} className="card p-4">
               <div className="flex items-start justify-between gap-2">
                 <h3 className="flex items-center gap-2 font-semibold"><span aria-hidden className="text-2xl">{f.icon}</span>{f.name}</h3>
-                <button className="text-sm text-leaf-dark underline-offset-2 hover:underline" onClick={() => setFamEdit(f)}>עריכה</button>
+                {admin && <button className="text-sm text-leaf-dark underline-offset-2 hover:underline" onClick={() => setFamEdit(f)}>עריכה</button>}
               </div>
               <p className="mt-2 text-sm text-ink/80">{f.description}</p>
               <p className="mt-2 text-xs text-muted">{foodsPerFamily(f.id)} מזונות במאגר</p>
@@ -189,8 +191,8 @@ export default function Rules() {
         </div>
       </section>
 
-      {/* Management */}
-      <section className="card mt-8 p-4 sm:p-5" aria-labelledby="manage-title">
+      {/* Management (owner only) */}
+      {admin && <section className="card mt-8 p-4 sm:p-5" aria-labelledby="manage-title">
         <h2 id="manage-title" className="text-lg font-semibold">ניהול המטריצה</h2>
         <p className="mt-1 text-sm text-muted">
           הכללים נשמרים כנתונים ולא כקוד. ניתן לערוך כל משבצת, לייצא את המטריצה לקובץ JSON, או לייבא מטריצה מעודכנת.
@@ -206,13 +208,13 @@ export default function Rules() {
             onChange={(e) => { const f = e.target.files?.[0]; if (f) void onImport(f); e.target.value = ''; }} />
           <button className="btn-ghost border border-line" onClick={() => setConfirmRestore(true)}>שחזור כללי שיטת הבריאות הטבעית המקוריים</button>
         </div>
-      </section>
+      </section>}
 
 
       <ExportDialog open={exporting} onClose={() => setExporting(false)} title="ייצוא כללים"
         filename={`combomatch-rules-v${db.settings.rulesVersion}.json`} text={exporting ? store.exportRules() : ''} />
-      <RuleEditor cell={cell} onClose={() => setCell(null)} rule={cell ? index.get(pairKey(cell.a.id, cell.b.id)) : undefined} />
-      <FamilyEditor family={famEdit} onClose={() => setFamEdit(null)} />
+      <RuleEditor admin={admin} cell={cell} onClose={() => setCell(null)} rule={cell ? index.get(pairKey(cell.a.id, cell.b.id)) : undefined} />
+      {admin && <FamilyEditor family={famEdit} onClose={() => setFamEdit(null)} />}
       <ConfirmDialog open={confirmRestore} onClose={() => setConfirmRestore(false)} title="שחזור כללי שיטת הבריאות הטבעית"
         text="כל השינויים שביצעתם במטריצה יוחלפו בכללים המקוריים שנגזרו ממסמך שיטת הבריאות הטבעית. להמשיך?"
         confirmLabel="שחזור" danger onConfirm={() => { store.restoreMethodRules(); toast('כללי שיטת הבריאות הטבעית שוחזרו'); }} />
@@ -220,7 +222,7 @@ export default function Rules() {
   );
 }
 
-function RuleEditor({ cell, rule, onClose }: { cell: { a: FoodFamily; b: FoodFamily } | null; rule?: CombinationRule; onClose: () => void }) {
+function RuleEditor({ admin, cell, rule, onClose }: { admin: boolean; cell: { a: FoodFamily; b: FoodFamily } | null; rule?: CombinationRule; onClose: () => void }) {
   const { toast } = useUi();
   const [editing, setEditing] = useState(false);
   const [d, setD] = useState({ level: 'unknown' as Level, title: '', explanation: '', suggestion: '', source: '', verificationStatus: 'verified' as VerificationStatus });
@@ -254,11 +256,13 @@ function RuleEditor({ cell, rule, onClose }: { cell: { a: FoodFamily; b: FoodFam
     <Modal open onClose={close} title={`${cell.a.name} + ${cell.b.name}`} wide
       footer={editing ? (
         <><button className="btn-ghost" onClick={() => setEditing(false)}>ביטול</button><button className="btn-primary" onClick={save}>שמירת הכלל</button></>
-      ) : (
+      ) : admin ? (
         <>
           {rule && !isDemo && <button className="btn-danger" onClick={remove}>מחיקת הכלל</button>}
           <button className="btn-primary" onClick={startEdit}>{rule && !isDemo ? 'עריכת הכלל' : 'הגדרת כלל'}</button>
         </>
+      ) : (
+        <button className="btn-primary" onClick={close}>סגירה</button>
       )}>
       {!editing ? (
         rule ? (

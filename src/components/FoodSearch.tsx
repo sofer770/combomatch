@@ -4,6 +4,7 @@ import { searchFoods } from '../engine/search';
 import { useDb } from '../state/AppContext';
 import { FoodForm } from './FoodForm';
 import { missingFoodLink } from '../share';
+import { useIsAdmin } from '../useAdmin';
 
 /**
  * Hebrew type-ahead food search.
@@ -16,6 +17,7 @@ export function FoodSearch({ selectedIds, onPick, placeholder = 'הקלידו ש
   const [q, setQ] = useState('');
   const [active, setActive] = useState(0);
   const [adding, setAdding] = useState(false);
+  const admin = useIsAdmin();
   const results = useMemo(() => searchFoods(foods, q, 8), [foods, q]);
   const famName = (id: string) => families.find((f) => f.id === id)?.name ?? '';
 
@@ -58,9 +60,9 @@ export function FoodSearch({ selectedIds, onPick, placeholder = 'הקלידו ש
           {results.length === 0 ? (
             <div className="px-3 py-4 text-center">
               <p className="font-medium">לא נמצא מזון בשם "{q.trim()}"</p>
-              <p className="mt-1 text-sm text-muted">אפשר להוסיף אותו למאגר ולסווג אותו למשפחת מזון.</p>
+              <p className="mt-1 text-sm text-muted">{admin ? 'אפשר להוסיף אותו למאגר ולסווג אותו למשפחת מזון.' : 'עדכנו אותנו, ונוסיף אותו למאגר אחרי סיווג לפי השיטה.'}</p>
               <div className="mt-3 flex flex-wrap justify-center gap-2">
-                <button type="button" className="btn-soft" onClick={() => setAdding(true)}>+ הוספת "{q.trim()}" למאגר</button>
+                {admin && <button type="button" className="btn-soft" onClick={() => setAdding(true)}>+ הוספת "{q.trim()}" למאגר</button>}
                 <a className="btn-ghost border border-line" href={missingFoodLink(q.trim())} target="_blank" rel="noopener noreferrer">💬 חסר לי מזון, עדכנו אותנו</a>
               </div>
             </div>
@@ -92,7 +94,7 @@ export function FoodSearch({ selectedIds, onPick, placeholder = 'הקלידו ש
           )}
         </div>
       )}
-      <FoodForm open={adding} onClose={() => setAdding(false)} initialName={q.trim()} onSaved={(f) => { setQ(''); if (f.active) pick(f); }} />
+      {admin && <FoodForm open={adding} onClose={() => setAdding(false)} initialName={q.trim()} onSaved={(f) => { setQ(''); if (f.active) pick(f); }} />}
     </div>
   );
 }
