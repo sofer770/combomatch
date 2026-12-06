@@ -60,9 +60,9 @@ export function FoodSearch({ selectedIds, onPick, placeholder = 'הקלידו ש
           {results.length === 0 ? (
             <div className="px-3 py-4 text-center">
               <p className="font-medium">לא נמצא מזון בשם "{q.trim()}"</p>
-              <p className="mt-1 text-sm text-muted">{admin ? 'אפשר להוסיף אותו למאגר ולסווג אותו למשפחת מזון.' : 'עדכנו אותנו, ונוסיף אותו למאגר אחרי סיווג לפי השיטה.'}</p>
+              <p className="mt-1 text-sm text-muted">{admin ? 'אפשר להוסיף אותו למאגר ולסווג אותו למשפחת מזון.' : 'אפשר להוסיף אותו למאגר שלכם (נשמר רק אצלכם), או לעדכן אותנו.'}</p>
               <div className="mt-3 flex flex-wrap justify-center gap-2">
-                {admin && <button type="button" className="btn-soft" onClick={() => setAdding(true)}>+ הוספת "{q.trim()}" למאגר</button>}
+                <button type="button" className="btn-soft" onClick={() => setAdding(true)}>+ הוספת "{q.trim()}" למאגר</button>
                 <a className="btn-ghost border border-line" href={missingFoodLink(q.trim())} target="_blank" rel="noopener noreferrer">💬 חסר לי מזון, עדכנו אותנו</a>
               </div>
             </div>
@@ -94,7 +94,7 @@ export function FoodSearch({ selectedIds, onPick, placeholder = 'הקלידו ש
           )}
         </div>
       )}
-      {admin && <FoodForm open={adding} onClose={() => setAdding(false)} initialName={q.trim()} onSaved={(f) => { setQ(''); if (f.active) pick(f); }} />}
+      <FoodForm open={adding} onClose={() => setAdding(false)} initialName={q.trim()} onSaved={(f) => { setQ(''); if (f.active) pick(f); }} />
     </div>
   );
 }
