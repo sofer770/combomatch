@@ -118,7 +118,7 @@ ok('9. meal deleted', await page.getByText('עדיין אין ארוחות שמ�
 
 // rules matrix + edit
 await page.goto(`${BASE}#/rules`);
-ok('matrix rendered', (await page.locator('section[aria-labelledby=matrix-title] table button').count()) === 196);
+ok('matrix rendered', (await page.locator('section[aria-labelledby=matrix-title] table button').count()) === 225);
 await page.screenshot({ path: `${SHOTS}/07-rules.png`, fullPage: true });
 await page.getByRole('button', { name: 'עגבנייה + עגבנייה: מתאים' }).first().click();
 await page.getByRole('button', { name: 'עריכת הכלל' }).click();

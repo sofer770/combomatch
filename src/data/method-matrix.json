@@ -1,5 +1,5 @@
 {
-  "version": "draft-16",
+  "version": "draft-17",
   "date": "2026-12-06",
   "source": "מהי שיטת צירופי המזון.docx + Shelton, The Hygienic System: Orthotrophy",
   "families": [
@@ -72,6 +72,11 @@
       "id": "melons",
       "name": "מלונים וענבים",
       "examples": "אבטיח, מלון, ענבים (נאכלים לבד)"
+    },
+    {
+      "id": "sweeteners",
+      "name": "ממתיקים טבעיים",
+      "examples": "דבש, סילאן וסירופ מייפל, אורגניים בלבד"
     }
   ],
   "rules": [
@@ -1019,6 +1024,141 @@
       "status": "sourced",
       "explanation": "מלונים, אבטיחים וענבים עם כל סוגי המזון.",
       "source": "צירופים שליליים"
+    },
+    {
+      "id": "starch__sweeteners",
+      "familyA": "starch",
+      "familyB": "sweeteners",
+      "level": "red",
+      "status": "sourced",
+      "explanation": "שלטון: סוכר, דבש או סירופ עם לחם, דגנים או תפוחי אדמה גורמים לתסיסה. \"הכלל לא לאכול מתוקים עם עמילנים חל גם על דבש\".",
+      "source": "Shelton, Orthotrophy: Sugar-Starch Combination"
+    },
+    {
+      "id": "starchy_veg__sweeteners",
+      "familyA": "starchy_veg",
+      "familyB": "sweeteners",
+      "level": "red",
+      "status": "sourced",
+      "explanation": "ירקות עמילניים מכילים עמילן, ושלטון אוסר מתוקים עם עמילנים כי השילוב גורם לתסיסה.",
+      "source": "Shelton, Orthotrophy: Sugar-Starch Combination"
+    },
+    {
+      "id": "animal_protein__sweeteners",
+      "familyA": "animal_protein",
+      "familyB": "sweeteners",
+      "level": "red",
+      "status": "sourced",
+      "explanation": "שלטון: דבש לא צריך להיות מעורבב עם חלב, בשר ודגנים, ושילובו עם חלבונים \"בטוח יגרום לקשיי עיכול\".",
+      "source": "Shelton, Orthotrophy: Honey"
+    },
+    {
+      "id": "legumes__sweeteners",
+      "familyA": "legumes",
+      "familyB": "sweeteners",
+      "level": "red",
+      "status": "sourced",
+      "explanation": "קטניות הן חלבון ועמילן יחד, ושלטון אוסר מתוקים עם שניהם.",
+      "source": "Shelton, Orthotrophy: Honey"
+    },
+    {
+      "id": "nuts__sweeteners",
+      "familyA": "nuts",
+      "familyB": "sweeteners",
+      "level": "red",
+      "status": "sourced",
+      "explanation": "אגוזים הם חלבון מרוכז, ושלטון קובע שסוכרים מתעכבים בקיבה וממתינים לעיכול החלבון.",
+      "source": "Shelton, Orthotrophy: Sugar-Starch Combination"
+    },
+    {
+      "id": "sour_fruit__sweeteners",
+      "familyA": "sour_fruit",
+      "familyB": "sweeteners",
+      "level": "red",
+      "status": "sourced",
+      "explanation": "שלטון: דבש לא צריך להיות מעורבב עם פירות.",
+      "source": "Shelton, Orthotrophy: Honey"
+    },
+    {
+      "id": "semi_fruit__sweeteners",
+      "familyA": "semi_fruit",
+      "familyB": "sweeteners",
+      "level": "red",
+      "status": "sourced",
+      "explanation": "שלטון: דבש לא צריך להיות מעורבב עם פירות.",
+      "source": "Shelton, Orthotrophy: Honey"
+    },
+    {
+      "id": "sweet_fruit__sweeteners",
+      "familyA": "sweet_fruit",
+      "familyB": "sweeteners",
+      "level": "red",
+      "status": "sourced",
+      "explanation": "שלטון: דבש לא צריך להיות מעורבב עם פירות.",
+      "source": "Shelton, Orthotrophy: Honey"
+    },
+    {
+      "id": "melons__sweeteners",
+      "familyA": "melons",
+      "familyB": "sweeteners",
+      "level": "red",
+      "status": "explicit",
+      "explanation": "מלונים, אבטיחים וענבים עם כל סוגי המזון.",
+      "source": "צירופים שליליים"
+    },
+    {
+      "id": "fats__sweeteners",
+      "familyA": "fats",
+      "familyB": "sweeteners",
+      "level": "red",
+      "status": "inferred",
+      "explanation": "שלטון כותב שהחומצה שבדבש \"הופכת את שילובו עם מזונות אחרים ללא רצוי\". לגבי צירוף זה אין קביעה מפורשת.",
+      "source": "Shelton, Orthotrophy: Honey"
+    },
+    {
+      "id": "green_veg__sweeteners",
+      "familyA": "green_veg",
+      "familyB": "sweeteners",
+      "level": "red",
+      "status": "inferred",
+      "explanation": "שלטון כותב שהחומצה שבדבש \"הופכת את שילובו עם מזונות אחרים ללא רצוי\". לגבי צירוף זה אין קביעה מפורשת.",
+      "source": "Shelton, Orthotrophy: Honey"
+    },
+    {
+      "id": "lettuce_celery__sweeteners",
+      "familyA": "lettuce_celery",
+      "familyB": "sweeteners",
+      "level": "red",
+      "status": "inferred",
+      "explanation": "שלטון כותב שהחומצה שבדבש \"הופכת את שילובו עם מזונות אחרים ללא רצוי\". לגבי צירוף זה אין קביעה מפורשת.",
+      "source": "Shelton, Orthotrophy: Honey"
+    },
+    {
+      "id": "neutral_veg__sweeteners",
+      "familyA": "neutral_veg",
+      "familyB": "sweeteners",
+      "level": "red",
+      "status": "inferred",
+      "explanation": "שלטון כותב שהחומצה שבדבש \"הופכת את שילובו עם מזונות אחרים ללא רצוי\". לגבי צירוף זה אין קביעה מפורשת.",
+      "source": "Shelton, Orthotrophy: Honey"
+    },
+    {
+      "id": "tomato__sweeteners",
+      "familyA": "tomato",
+      "familyB": "sweeteners",
+      "level": "red",
+      "status": "inferred",
+      "explanation": "שלטון כותב שהחומצה שבדבש \"הופכת את שילובו עם מזונות אחרים ללא רצוי\". לגבי צירוף זה אין קביעה מפורשת.",
+      "source": "Shelton, Orthotrophy: Honey"
+    },
+    {
+      "id": "sweeteners__sweeteners",
+      "familyA": "sweeteners",
+      "familyB": "sweeteners",
+      "level": "green",
+      "status": "inferred",
+      "explanation": "שני ממתיקים טבעיים הם מאותה משפחה, ואין איסור על שילובם. עם זאת, מומלץ במתינות.",
+      "source": "Shelton, Orthotrophy: Honey"
     }
   ]
 }

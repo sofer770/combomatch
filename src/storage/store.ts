@@ -113,7 +113,7 @@ function migrate(raw: unknown): DbState | null {
   }
   return {
     settings,
-    categories: s.categories ?? seed.categories,
+    categories: s.categories ? [...s.categories, ...seed.categories.filter((c) => !s.categories!.some((x) => x.id === c.id))] : seed.categories,
     families,
     foods,
     rules,
