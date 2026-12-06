@@ -214,7 +214,7 @@ export default function Result() {
                 <p className="text-sm text-ink/80">
                   {p.decisive.rule && p.decisive.level !== 'unknown'
                     ? p.decisive.rule.explanation
-                    : 'טרם הוגדר כלל לצירוף בין משפחות אלו. ניתן להגדיר אותו במסך הכללים.'}
+                    : 'טרם הוגדר כלל לצירוף בין משפחות אלו.'}
                 </p>
               </div>
             </li>

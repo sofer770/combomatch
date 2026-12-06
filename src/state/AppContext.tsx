@@ -1,8 +1,9 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import type { Food, Id } from '../domain/types';
+import { isAdmin } from '../analytics';
 import { browserStorage, createStore, type DbState, type Store } from '../storage/store';
 
-export const store: Store = createStore(browserStorage());
+export const store: Store = createStore(browserStorage(), { locked: () => !isAdmin() });
 
 /** Subscribes a component to the local database. */
 export function useDb(): DbState {

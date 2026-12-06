@@ -64,6 +64,19 @@ describe('store', () => {
     expect(b.getState().rules.find((r) => r.familyA === 'fats' && r.familyB === 'fats')?.title).toBe('mine');
   });
 
+  it('restores built-in foods and rules for regular users (only the owner may edit)', () => {
+    const st = memoryStorage();
+    const a = createStore(st);
+    a.upsertRule({ familyA: 'fats', familyB: 'fats', level: 'red', title: 'mine', explanation: '', suggestion: '', source: 'me', verificationStatus: 'verified' });
+    const banana = a.getState().foods.find((f) => f.id === 'banana')!;
+    a.updateFood('banana', { familyIds: ['fats'], active: false });
+    const owner = createStore(st, { locked: () => false });
+    expect(owner.getState().foods.find((f) => f.id === 'banana')?.familyIds).toEqual(['fats']);
+    const user = createStore(st, { locked: () => true });
+    expect(user.getState().foods.find((f) => f.id === 'banana')).toMatchObject({ familyIds: banana.familyIds, active: true });
+    expect(user.getState().rules.find((r) => r.familyA === 'fats' && r.familyB === 'fats')?.level).toBe('green');
+  });
+
   it('survives corrupt storage', () => {
     const st = memoryStorage();
     st.setItem('combomatch:db', '{not json');

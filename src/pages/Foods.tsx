@@ -5,6 +5,7 @@ import { FoodForm } from '../components/FoodForm';
 import { ConfirmDialog, EmptyState, PageTitle } from '../components/ui';
 import { store, useDb, useFamilyMap, useUi } from '../state/AppContext';
 import { missingFoodLink } from '../share';
+import { useIsAdmin } from '../useAdmin';
 
 type Filter = 'all' | 'unverified' | 'unclassified' | 'inactive' | string;
 
@@ -12,6 +13,7 @@ export default function Foods() {
   const db = useDb();
   const famMap = useFamilyMap();
   const { toast } = useUi();
+  const admin = useIsAdmin();
   const [q, setQ] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
   const [editing, setEditing] = useState<Food | 'new' | null>(null);
@@ -39,8 +41,8 @@ export default function Foods() {
 
   return (
     <div className="mx-auto max-w-4xl">
-      <PageTitle title="מאגר המזונות" subtitle={`${db.foods.filter((f) => f.active).length} מזונות פעילים. כאן מוסיפים מזונות ומסווגים אותם למשפחות.`}
-        actions={<button className="btn-primary" onClick={() => setEditing('new')}>+ מזון חדש</button>} />
+      <PageTitle title="מאגר המזונות" subtitle={`${db.foods.filter((f) => f.active).length} מזונות פעילים${admin ? '. כאן מוסיפים מזונות ומסווגים אותם למשפחות.' : ', מסווגים לפי שיטת הבריאות הטבעית.'}`}
+        actions={admin ? <button className="btn-primary" onClick={() => setEditing('new')}>+ מזון חדש</button> : undefined} />
       <p className="-mt-2 mb-4 text-sm text-muted">
         חסר מזון ברשימה?{' '}
         <a href={missingFoodLink()} target="_blank" rel="noopener noreferrer" className="font-medium text-leaf-dark hover:underline">💬 חסר לי מזון, עדכנו אותנו</a>
@@ -58,8 +60,8 @@ export default function Foods() {
       </div>
 
       {list.length === 0 ? (
-        <EmptyState icon="🔍" title="לא נמצאו מזונות" text="נסו חיפוש אחר, או הוסיפו מזון חדש למאגר."
-          action={<button className="btn-soft" onClick={() => setEditing('new')}>+ מזון חדש</button>} />
+        <EmptyState icon="🔍" title="לא נמצאו מזונות" text={admin ? 'נסו חיפוש אחר, או הוסיפו מזון חדש למאגר.' : 'נסו חיפוש אחר, או עדכנו אותנו שחסר מזון.'}
+          action={admin ? <button className="btn-soft" onClick={() => setEditing('new')}>+ מזון חדש</button> : <a className="btn-soft" href={missingFoodLink(q.trim() || undefined)} target="_blank" rel="noopener noreferrer">💬 חסר לי מזון</a>} />
       ) : (
         <ul className="grid gap-2 sm:grid-cols-2">
           {list.map((f) => (
@@ -78,18 +80,18 @@ export default function Foods() {
                   {!f.active && <span className="rounded-full bg-unk-soft px-2 py-0.5">לא פעיל</span>}
                 </p>
               </div>
-              <div className="flex flex-col gap-1">
+              {admin && <div className="flex flex-col gap-1">
                 <button className="btn-soft px-3 py-1.5 text-sm" onClick={() => setEditing(f)}>עריכה</button>
                 {f.active
                   ? <button className="btn-ghost px-3 py-1.5 text-sm text-bad" onClick={() => setRemoving(f)}>{f.custom ? 'מחיקה' : 'השבתה'}</button>
                   : <button className="btn-ghost px-3 py-1.5 text-sm" onClick={() => { store.updateFood(f.id, { active: true }); toast('המזון הופעל מחדש'); }}>הפעלה</button>}
-              </div>
+              </div>}
             </li>
           ))}
         </ul>
       )}
 
-      <FoodForm open={!!editing} food={editing === 'new' ? null : editing} onClose={() => setEditing(null)} />
+      {admin && <FoodForm open={!!editing} food={editing === 'new' ? null : editing} onClose={() => setEditing(null)} />}
       <ConfirmDialog open={!!removing} onClose={() => setRemoving(null)} danger
         title={removing?.custom ? 'מחיקת מזון' : 'השבתת מזון'}
         confirmLabel={removing?.custom ? 'מחק' : 'השבת'}
