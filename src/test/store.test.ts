@@ -77,6 +77,16 @@ describe('store', () => {
     expect(user.getState().rules.find((r) => r.familyA === 'fats' && r.familyB === 'fats')?.level).toBe('green');
   });
 
+  it('keeps foods a regular user added, on their device only', () => {
+    const st = memoryStorage();
+    const a = createStore(st, { locked: () => true });
+    const n = a.getState().foods.length;
+    a.addFood({ nameHe: 'מזון שלי', nameEn: '', categoryId: 'cat_starch', familyIds: ['starch'], icon: '🍽️', aliases: [], classificationStatus: 'unverified', classificationNote: '' } as never);
+    const b = createStore(st, { locked: () => true });
+    expect(b.getState().foods.length).toBe(n + 1);
+    expect(b.getState().foods.find((f) => f.nameHe === 'מזון שלי')?.active).toBe(true);
+  });
+
   it('survives corrupt storage', () => {
     const st = memoryStorage();
     st.setItem('combomatch:db', '{not json');

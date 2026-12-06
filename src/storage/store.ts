@@ -148,8 +148,8 @@ export type Listener = () => void;
 
 /**
  * Regular users may not change the method's data: every load restores the built-in foods,
- * families, categories and rules to the bundled version, and hides foods a user added earlier.
- * Saved meals and history are kept. Only the owner's device (admin) keeps local edits.
+ * families, categories and rules to the bundled version. Foods a user added are their own
+ * and stay (saved only on their device). Saved meals and history are kept. Only the owner's device (admin) keeps local edits.
  */
 export function lockToMethod(s: DbState): DbState {
   const seed = createSeedState();
@@ -162,7 +162,7 @@ export function lockToMethod(s: DbState): DbState {
     categories: [...seed.categories, ...s.categories.filter((c) => !seedCat.has(c.id))],
     families: [...seed.families, ...s.families.filter((f) => !f.builtIn && !seedFam.has(f.id))],
     foods: [
-      ...s.foods.map((f) => seedFoods.get(f.id) ?? { ...f, active: false }),
+      ...s.foods.map((f) => seedFoods.get(f.id) ?? f),
       ...seed.foods.filter((f) => !have.has(f.id)),
     ],
     rules: seed.rules,

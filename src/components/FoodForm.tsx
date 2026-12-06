@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import type { Food, VerificationStatus } from '../domain/types';
 import { store, useDb, useUi } from '../state/AppContext';
 import { Modal } from './ui';
+import { normalizeHe } from '../engine/search';
+import { useIsAdmin } from '../useAdmin';
 
 type Draft = {
   nameHe: string; nameEn: string; categoryId: string; familyIds: string[]; aliases: string; icon: string;
@@ -21,6 +23,7 @@ export function FoodForm({ open, onClose, food, initialName, onSaved }: {
   const { toast } = useUi();
   const [d, setD] = useState<Draft>(empty());
   const [error, setError] = useState('');
+  const admin = useIsAdmin();
 
   useEffect(() => {
     if (!open) return;
@@ -43,6 +46,10 @@ export function FoodForm({ open, onClose, food, initialName, onSaved }: {
     const name = d.nameHe.trim();
     if (!name) return setError('יש להזין שם בעברית');
     if (foods.some((f) => f.nameHe.trim() === name && f.id !== food?.id)) return setError('כבר קיים מזון בשם זה');
+    // only foods that are not in the database may be added: match the name against built-in names and aliases
+    const n = normalizeHe(name);
+    const existing = foods.find((f) => !f.custom && f.id !== food?.id && [f.nameHe, ...f.aliases].some((t) => normalizeHe(t) === n));
+    if (existing) return setError(`המזון כבר קיים במאגר בשם "${existing.nameHe}". חפשו אותו בחיפוש.`);
     const data = {
       nameHe: name,
       nameEn: d.nameEn.trim() || undefined,
@@ -50,7 +57,7 @@ export function FoodForm({ open, onClose, food, initialName, onSaved }: {
       familyIds: d.familyIds,
       aliases: d.aliases.split(/[,،]/).map((a) => a.trim()).filter(Boolean),
       icon: d.icon.trim() || '🍽️',
-      classificationStatus: d.classificationStatus,
+      classificationStatus: admin ? d.classificationStatus : ('unverified' as VerificationStatus),
       classificationNote: d.classificationNote.trim() || undefined,
       active: d.active,
     };
@@ -124,14 +131,14 @@ export function FoodForm({ open, onClose, food, initialName, onSaved }: {
       </fieldset>
 
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
-        <div>
+        {admin && <div>
           <label className="label" htmlFor="ff-status">סטטוס הסיווג</label>
           <select id="ff-status" className="input" value={d.classificationStatus}
             onChange={(e) => setD({ ...d, classificationStatus: e.target.value as VerificationStatus })}>
             <option value="verified">מאומת</option>
             <option value="unverified">טעון אימות</option>
           </select>
-        </div>
+        </div>}
         <label className="mt-6 flex items-center gap-2">
           <input type="checkbox" className="h-5 w-5 accent-[rgb(var(--leaf))]" checked={d.active} onChange={(e) => setD({ ...d, active: e.target.checked })} />
           פעיל (מופיע בחיפוש)

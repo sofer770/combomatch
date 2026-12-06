@@ -79,7 +79,7 @@ export default function Home() {
         {unclassified.length > 0 && (
           <div role="alert" className="mt-3 rounded-xl bg-warn-soft px-4 py-3 text-sm">
             <strong>{unclassified.map((f) => f.nameHe).join(', ')}</strong> עדיין לא שויך למשפחת מזון, ולכן לא ניתן לבדוק איתו צירוף.{' '}
-            {admin && <button className="font-semibold text-leaf-dark underline" onClick={() => setClassify(unclassified[0])}>סווגו עכשיו</button>}
+            {(admin || unclassified[0].custom) && <button className="font-semibold text-leaf-dark underline" onClick={() => setClassify(unclassified[0])}>סווגו עכשיו</button>}
           </div>
         )}
 
