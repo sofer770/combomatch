@@ -13,6 +13,7 @@ import Admin from './pages/Admin';
 import Export from './pages/Export';
 import Why from './pages/Why';
 import Tips from './pages/Tips';
+import Learn from './pages/Learn';
 import Accessibility from './pages/Accessibility';
 import Privacy from './pages/Privacy';
 import { shareApp } from './share';
@@ -29,6 +30,7 @@ const NAV = [
   { to: '/history', label: 'היסטוריה', icon: '🕒' },
   { to: '/rules', label: 'כללים', icon: '📖' },
   { to: '/foods', label: 'מזונות', icon: '🥕' },
+  { to: '/learn', label: 'לימוד', icon: '🎓' },
 ];
 
 function ScrollTop() {
@@ -98,6 +100,7 @@ export default function App() {
           <Route path="/export" element={<Export />} />
           <Route path="/why" element={<Why />} />
           <Route path="/tips" element={<Tips />} />
+          <Route path="/learn" element={<Learn />} />
           <Route path="/accessibility" element={<Accessibility />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="*" element={<div className="py-20 text-center"><p className="text-lg">הדף לא נמצא</p><Link to="/" className="btn-primary mt-4">למסך הבית</Link></div>} />
@@ -132,7 +135,7 @@ export default function App() {
       </footer>
 
       <nav aria-label="ניווט תחתון" className="print:hidden fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur sm:hidden">
-        <div className="grid grid-cols-6">
+        <div className="grid grid-cols-7">
           {NAV.map((n) => (
             <NavLink key={n.to} to={n.to} end={n.end}
               className={({ isActive }) => `flex flex-col items-center gap-0.5 py-2 text-[11px] text-black dark:text-ink ${isActive ? 'font-bold' : 'font-medium'}`}>
