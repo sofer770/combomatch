@@ -102,6 +102,15 @@ const foods: SeedFood[] = [
   F('figs', 'תאנים', 'Figs', 'cat_sweet_fruit', ['sweet_fruit', 'semi_fruit'], '🟣', ['תאנה'], true,
     'המסמך מונה תאנים גם בפירות המתוקים וגם בפירות החמצמצים.'),
 
+  F('prunes', 'שזיף מיובש', 'Prunes', 'cat_sweet_fruit', ['sweet_fruit'], '🟤', ['שזיפים מיובשים', 'פרונס'], true,
+    'פרי יבש. המסמך מונה פירות יבשים בפירות המתוקים, וגם טבלת חומציות הפירות (Diet Encyclopedia) מסווגת שזיפים מיובשים כפרי מתוק.'),
+  F('lychee', 'ליצ׳י', 'Lychee', 'cat_sweet_fruit', ['sweet_fruit'], '⚪', ['ליצי', 'ליצ\'י'], true,
+    'מסווג כפרי מתוק בטבלאות סיווג הפירות (frugivorebiology.com ו-chuckrowtaichi.com).'),
+  F('dragon_fruit', 'פיטאיה', 'Dragon fruit', 'cat_sweet_fruit', ['sweet_fruit'], '🐉', ['פיטהיה', 'דרגון פרוט', 'פרי הדרקון'], true,
+    'מסווג כפרי מתוק בטבלת סוגי הפירות (frugivorebiology.com).'),
+  F('prickly_pear', 'סברס', 'Prickly pear', 'cat_sweet_fruit', ['sweet_fruit'], '🌵', ['צבר', 'צברים'], false,
+    'לא נמצא מקור שמסווג סברס. סווג כפרי מתוק כי הוא מתוק ודל חומצה. טעון אישור בעל שיטת הבריאות הטבעית.'),
+
   // Semi-sour fruits
   F('papaya', 'פפאיה', 'Papaya', 'cat_semi_fruit', ['semi_fruit'], '🥭', ['פאפאיה'], true),
   F('peach', 'אפרסק', 'Peach', 'cat_semi_fruit', ['semi_fruit'], '🍑', ['אפרסקים', 'נקטרינה'], true),
@@ -117,6 +126,17 @@ const foods: SeedFood[] = [
   F('apple', 'תפוח', 'Apple', 'cat_semi_fruit', ['semi_fruit'], '🍎', ['תפוחים', 'תפוח עץ'], true,
     'המסמך מזכיר "תפוח חמוץ" בפירות החמוצים. תפוח רגיל הוא פרי חמצמץ, והסיווג אושר ע״י בעל שיטת הבריאות הטבעית.'),
 
+  F('blackberry', 'פטל שחור', 'Blackberry', 'cat_semi_fruit', ['semi_fruit'], '⚫', ['אוכמנית שחורה', 'פטל שחור מתוק'], true,
+    'מסווג כפרי חמצמץ בטבלת חומציות הפירות (Diet Encyclopedia), כמו פטל שמופיע במסמך השיטה.'),
+  F('mulberry', 'תות עץ', 'Mulberry', 'cat_semi_fruit', ['semi_fruit'], '🟣', ['תותי עץ', 'פירות תות'], true,
+    'מסווג כפרי חמצמץ בטבלאות סיווג הפירות של הגישה הטבעונית-היגיינית (marktassi.wordpress.com).'),
+  F('guava', 'גויאבה', 'Guava', 'cat_semi_fruit', ['semi_fruit'], '🍐', ['גויאבות', 'גואבה'], true,
+    'מסווג כפרי חמצמץ בשני מקורות (frugivorebiology.com, marktassi.wordpress.com).'),
+  F('loquat', 'שסק', 'Loquat', 'cat_semi_fruit', ['semi_fruit'], '🟠', ['שסקים'], true,
+    'שלטון מונה שסק בין פירות החומצה המאלית, יחד עם מנגו, פאפאיה ואגס, שהם פירות חמצמצים במסמך השיטה.'),
+  F('physalis', 'פיזליס', 'Physalis', 'cat_semi_fruit', ['semi_fruit'], '🟡', ['דובדבן כף', 'גולדנברי'], false,
+    'לא נמצא מקור שמסווג פיזליס. סווג כפרי חמצמץ כי טעמו מתוק-חמוץ. טעון אישור בעל שיטת הבריאות הטבעית.'),
+
   // Sour fruits
   F('orange', 'תפוז', 'Orange', 'cat_sour_fruit', ['sour_fruit'], '🍊', ['תפוזים', 'קלמנטינה', 'מנדרינה'], true),
   F('grapefruit', 'אשכולית', 'Grapefruit', 'cat_sour_fruit', ['sour_fruit'], '🍊', ['אשכוליות'], true),
@@ -126,6 +146,21 @@ const foods: SeedFood[] = [
   F('sour_apple', 'תפוח חמוץ', 'Sour apple', 'cat_sour_fruit', ['sour_fruit'], '🍏', ['גרני סמית', 'תפוח ירוק'], true),
   F('strawberry', 'תותים', 'Strawberries', 'cat_semi_fruit', ['semi_fruit'], '🍓', ['תות', 'תות שדה'], true,
     'תות שדה הוא פרי מתוק-חמצמץ, לא פרי חמוץ. פירות חמוצים מובהקים הם פירות הדר כמו לימון. לפי הכרעת בעל שיטת הבריאות הטבעית.'),
+
+  F('lime', 'ליים', 'Lime', 'cat_sour_fruit', ['sour_fruit'], '🍋', ['לימון ירוק', 'ליימים', 'מיץ ליים'], true,
+    'פרי הדר. שלטון מונה ליים עם לימון ותפוז בפירות החומצה הציטרית.'),
+  F('pomelo', 'פומלה', 'Pomelo', 'cat_sour_fruit', ['sour_fruit'], '🍈', ['פומלית', 'פומלו', 'סוויטי'], true,
+    'פרי הדר ממשפחת האשכולית, שמופיעה במסמך השיטה בפירות החמוצים.'),
+  F('kumquat', 'קומקווט', 'Kumquat', 'cat_sour_fruit', ['sour_fruit'], '🍊', ['תפוז סיני', 'קומקוואט'], true,
+    'פרי הדר. שלטון מונה קומקווט עם לימון ותפוז בפירות החומצה הציטרית.'),
+  F('cranberry', 'חמוציות', 'Cranberries', 'cat_sour_fruit', ['sour_fruit'], '🔴', ['חמוצית', 'קרנברי'], true,
+    'מסווגות כפרי חמוץ בטבלת חומציות הפירות (Diet Encyclopedia). חמוציות מיובשות ממותקות הן מוצר מעובד.'),
+  F('passion_fruit', 'פסיפלורה', 'Passion fruit', 'cat_sour_fruit', ['sour_fruit'], '🟣', ['שעונית', 'פסיפלורות'], true,
+    'מסווגת כפרי חמוץ בשני מקורות (frugivorebiology.com, marktassi.wordpress.com).'),
+  F('carambola', 'קרמבולה', 'Star fruit', 'cat_sour_fruit', ['sour_fruit'], '⭐', ['פרי כוכב'], true,
+    'מסווגת כפרי חמוץ בטבלת סוגי הפירות (frugivorebiology.com).'),
+  F('quince', 'חבוש', 'Quince', 'cat_sour_fruit', ['sour_fruit'], '🍐', ['חבושים'], true,
+    'שלטון מונה חבוש עם רימון בפירות החומצה הציטרית. פרי חמוץ ועפיץ, נאכל בדרך כלל מבושל.'),
 
   // Melons & grapes (eaten alone)
   F('watermelon', 'אבטיח', 'Watermelon', 'cat_melons', ['melons'], '🍉', ['אבטיחים'], true),
