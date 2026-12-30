@@ -29,7 +29,7 @@ node e2e/scenarios.mjs http://localhost:5173/
 
 ## טכנולוגיות
 
-React 18, TypeScript, Vite, Tailwind CSS, React Router. אחסון מקומי בדפדפן (localStorage), ללא הרשמה וללא שרת.
+React 18, TypeScript, Vite, Tailwind CSS, React Router. אחסון מקומי בדפדפן (localStorage). הרשמה וסטטיסטיקה דרך גיליון Google (אופציונלי, ראו למטה).
 
 ## מבנה
 
@@ -61,6 +61,13 @@ src/
 * במסך "כללים": לחיצה על משבצת במטריצה מאפשרת להגדיר, לערוך או למחוק כלל.
 * ייבוא קובץ JSON (בפורמט הייצוא של האפליקציה או בפורמט `method-matrix.json`).
 * לעדכון ברירת המחדל לכל המשתמשים: להחליף את `src/data/method-matrix.json` ולבנות מחדש.
+
+## דף הניהול וההרשמה
+
+* `admin.html` + `src/admin/admin.js`: דף הניהול, זהה לדף הניהול של עלה סטודיו.
+* `login.html` + `src/admin/login.js`: כניסה עם Google.
+* `src/usage/config.js`: מזהה Google וכתובת הגיליון. כל עוד הם ריקים, האפליקציה פתוחה בלי כניסה והדף מציג את נתוני GoatCounter.
+* `public/stats-apps-script.gs`: הקוד שמדביקים ב-Apps Script של הגיליון. בכל שינוי בו מעלים את `VER`, וגם את `SHEET_VER` ב-`admin.js`.
 
 ## הבהרה
 

@@ -6,6 +6,7 @@ import { evaluateMeal, LEVEL_TEXT, type CheckResult } from '../engine/ruleEngine
 import { DISCLAIMER, formatDate, LEVEL_STYLE, PageTitle } from '../components/ui';
 import { resolveFoods, store, useDb, useFoodMap } from '../state/AppContext';
 import logo from '../assets/logo.png';
+import { trackAct } from '../analytics';
 
 const safeEval = (foods: Food[], rules: Parameters<typeof evaluateMeal>[1]): CheckResult | null => {
   try { return evaluateMeal(foods, rules); } catch { return null; }
@@ -77,7 +78,7 @@ export default function Export() {
             )}
           </fieldset>
           <div className="mt-4 flex flex-wrap gap-2">
-            <button className="btn-primary" disabled={nothing} onClick={() => window.print()}>שמירה כ-PDF</button>
+            <button className="btn-primary" disabled={nothing} onClick={() => { trackAct('export'); window.print(); }}>שמירה כ-PDF</button>
             <Link to="/" className="btn-soft">לאפליקציה</Link>
           </div>
           <p className="mt-3 text-xs text-muted">

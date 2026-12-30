@@ -74,10 +74,10 @@ export default function App() {
           </nav>
           <div className="flex items-center gap-1">
           {admin && (
-            <NavLink to="/admin" aria-label="נתוני שימוש (מנהל)" title="רק עבורך"
-              className={({ isActive }) => `grid h-10 w-10 place-items-center rounded-full text-xl ${isActive ? 'bg-leaf-soft' : 'hover:bg-cream'}`}>
+            <a href="./admin.html" aria-label="דף הניהול" title="רק עבורך"
+              className="grid h-10 w-10 place-items-center rounded-full text-xl hover:bg-cream">
               📊
-            </NavLink>
+            </a>
           )}
           <NavLink to="/settings" aria-label="הגדרות"
             className={({ isActive }) => `grid h-10 w-10 place-items-center rounded-full text-xl ${isActive ? 'bg-leaf-soft' : 'hover:bg-cream'}`}>

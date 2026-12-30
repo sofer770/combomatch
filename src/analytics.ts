@@ -1,3 +1,5 @@
+import { CV } from './usage/track.js';
+
 // Anonymous usage counting through GoatCounter (no cookies, no personal data).
 // Counts one visit per app open and one install per device (first launch from the home screen).
 // The owner's device is never counted: it holds the admin key, which also unlocks the stats screen.
@@ -9,6 +11,7 @@ export const GOATCOUNTER_CODE = 'yair770';
 const COUNTED_HOSTS = ['combo.el-habriut.co.il', 'sofer770.github.io'];
 
 const KEY_ADMIN = 'combomatch.admin.apiKey';
+const KEY_ADMIN_ON = 'combomatch.admin.on';
 const KEY_INSTALL = 'combomatch.installCounted';
 
 const safeGet = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -17,16 +20,21 @@ const safeSet = (k: string, v: string | null) => {
 };
 
 export const getAdminKey = () => safeGet(KEY_ADMIN);
-export const isAdmin = () => !!getAdminKey();
+export const isAdmin = () => !!getAdminKey() || safeGet(KEY_ADMIN_ON) === '1';
 export const setAdminKey = (key: string | null) => {
   safeSet(KEY_ADMIN, key);
   window.dispatchEvent(new Event('combomatch-admin'));
+};
+/** Turned on by signing in on the admin page; turning it off also forgets the counter key. */
+export const setAdminMode = (on: boolean) => {
+  safeSet(KEY_ADMIN_ON, on ? '1' : null);
+  if (!on) setAdminKey(null);
 };
 
 export const isStandalone = () =>
   window.matchMedia?.('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
 
-const countingOn = () => !!GOATCOUNTER_CODE && COUNTED_HOSTS.includes(location.hostname) && !isAdmin();
+const countingOn = () => !!GOATCOUNTER_CODE && COUNTED_HOSTS.includes(location.hostname) && !isAdmin() && !CV.isAdminDevice();
 
 function send(path: string, title: string, event: boolean) {
   const q = new URLSearchParams({
@@ -40,8 +48,12 @@ function send(path: string, title: string, event: boolean) {
 export const VISIT_PATH = 'visit';
 export const INSTALL_PATH = 'install';
 
+/** Counts an in-app action (check, saveMeal, ownFood, export, share) for the admin page. */
+export const trackAct = (name: string) => { if (!isAdmin()) CV.act(name); };
+
 /** Called once when the app opens. */
 export function trackOpen() {
+  if (!isAdmin()) CV.visit();
   if (!countingOn()) return;
   send(VISIT_PATH, 'כניסה לאפליקציה', true);
   if (isStandalone() && !safeGet(KEY_INSTALL)) {
@@ -54,17 +66,16 @@ export interface DailyStats { day: string; visits: number; installs: number }
 
 interface HitsResponse { hits?: { path: string; count?: number; stats?: { day: string; daily?: number; hourly?: number[] }[] }[] }
 
-/** Reads the last `days` days of counts with the owner's read-only API key. */
 /** Counting started in November 2026; totals are counted from here. */
 const COUNTING_START = new Date(2026, 10, 1);
 
-/** Visits and installs since counting started. */
-export async function fetchAllTimeTotals(): Promise<{ visits: number; installs: number }> {
+/** Visits and installs per day since counting started. */
+export async function fetchAllDaily(): Promise<DailyStats[]> {
   const days = Math.ceil((Date.now() - COUNTING_START.getTime()) / 86400000) + 1;
-  const r = await fetchStats(days);
-  return { visits: r.totalVisits, installs: r.totalInstalls };
+  return (await fetchStats(days)).daily;
 }
 
+/** Reads the last `days` days of counts with the owner's read-only API key. */
 export async function fetchStats(days = 30): Promise<{ daily: DailyStats[]; totalVisits: number; totalInstalls: number }> {
   const key = getAdminKey();
   if (!key || !GOATCOUNTER_CODE) throw new Error('חסר קוד מונה או מפתח מנהל');

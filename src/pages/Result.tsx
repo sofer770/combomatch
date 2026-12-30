@@ -11,6 +11,7 @@ import { FoodSearch } from '../components/FoodSearch';
 import { SaveMealDialog } from '../components/SaveMealDialog';
 import { EmptyState, LEVEL_STYLE, LevelBadge, LevelDot, Modal, VerificationTag } from '../components/ui';
 import { resolveFoods, store, useDb, useFoodMap, useUi } from '../state/AppContext';
+import { trackAct } from '../analytics';
 
 const HERO_TEXT = {
   green: { head: 'צירוף מתאים', body: 'על פי כללי שיטת הבריאות הטבעית שהוגדרו באפליקציה, כל הזוגות בארוחה מתאימים לשילוב.' },
@@ -63,6 +64,7 @@ export default function Result() {
     const key = `${ids.join(',')}|${db.settings.rulesVersion}|${db.settings.demoMode}`;
     if (recorded.current.has(key)) return;
     recorded.current.add(key);
+    trackAct('check');
     const snapshot = {
       level: result.level, checkedAt: new Date().toISOString(), rulesVersion: db.settings.rulesVersion, demoMode: db.settings.demoMode,
     };
@@ -296,6 +298,7 @@ export default function Result() {
           store.saveMeal(name, ids, {
             level: result.level, checkedAt: new Date().toISOString(), rulesVersion: db.settings.rulesVersion, demoMode: db.settings.demoMode,
           });
+          trackAct('saveMeal');
           toast(`הארוחה "${name}" נשמרה`);
         }}
       />
