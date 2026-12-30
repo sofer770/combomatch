@@ -1,5 +1,7 @@
 // Captures Chrome's install prompt early (it can fire before React mounts),
 // so an in-app button can install the real app instead of a home-screen shortcut.
+import { CV } from './usage/track.js';
+
 interface InstallPromptEvent extends Event { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> }
 
 let deferred: InstallPromptEvent | null = null;
@@ -11,7 +13,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
   deferred = e as InstallPromptEvent;
   notify();
 });
-window.addEventListener('appinstalled', () => { deferred = null; notify(); });
+window.addEventListener('appinstalled', () => { CV.installed(); deferred = null; notify(); });
 
 export const canPromptInstall = () => !!deferred;
 export const onInstallChange = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };

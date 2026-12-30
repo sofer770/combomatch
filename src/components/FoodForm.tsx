@@ -4,6 +4,7 @@ import { store, useDb, useUi } from '../state/AppContext';
 import { Modal } from './ui';
 import { normalizeHe } from '../engine/search';
 import { useIsAdmin } from '../useAdmin';
+import { trackAct } from '../analytics';
 
 type Draft = {
   nameHe: string; nameEn: string; categoryId: string; familyIds: string[]; aliases: string; icon: string;
@@ -67,6 +68,7 @@ export function FoodForm({ open, onClose, food, initialName, onSaved }: {
       onSaved?.({ ...food, ...data });
     } else {
       const created = store.addFood(data);
+      trackAct('ownFood');
       toast(data.familyIds.length ? 'המזון נוסף למאגר' : 'המזון נוסף. כדי לבדוק איתו צירוף יש לשייך אותו למשפחה');
       onSaved?.(created);
     }

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { InstallButton } from '../components/InstallButton';
 import { ConfirmDialog, PageTitle } from '../components/ui';
+import { AccountCard } from '../components/AccountCard';
 import { store, useDb, useUi } from '../state/AppContext';
 
 function Toggle({ id, label, help, checked, onChange }: { id: string; label: string; help: string; checked: boolean; onChange: (v: boolean) => void }) {
@@ -42,7 +43,7 @@ export default function Settings() {
       <section className="card mt-4 p-4 sm:p-5">
         <h2 className="font-semibold">נתונים</h2>
         <p className="mt-1 text-sm text-muted">
-          הארוחות, ההיסטוריה והשינויים שלכם נשמרים במכשיר הזה בלבד, ללא הרשמה וללא שרת.
+          הארוחות, ההיסטוריה והשינויים שלכם נשמרים במכשיר הזה בלבד, ולא נשלחים לשרת.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link to="/export" className="btn-soft">📄 ייצוא ל-PDF</Link>
@@ -51,9 +52,11 @@ export default function Settings() {
         {store.getPersistError() && <p role="alert" className="mt-3 text-sm text-bad">{store.getPersistError()}</p>}
       </section>
 
+      <AccountCard />
+
       <div className="mt-4 text-center"><InstallButton /></div>
       <div className="mt-6 text-center">
-        <Link to="/admin" className="text-xs text-muted underline-offset-2 hover:underline">כניסת מנהל</Link>
+        <a href="./admin.html" className="text-xs text-muted underline-offset-2 hover:underline">כניסת מנהל</a>
       </div>
 
       <ConfirmDialog open={confirmReset} onClose={() => setConfirmReset(false)} danger title="איפוס כל הנתונים" confirmLabel="איפוס"

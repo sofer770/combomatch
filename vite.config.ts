@@ -22,6 +22,9 @@ export default defineConfig(({ mode }) => ({
   plugins: [react(), ...(mode === 'single' ? [viteSingleFile()] : [pwaTags()])],
   // public/ (manifest, icons, service worker) belongs to the hosted build only
   publicDir: mode === 'single' ? false : 'public',
-  build: { outDir: mode === 'single' ? 'dist-single' : 'dist' },
+  build: mode === 'single'
+    ? { outDir: 'dist-single' }
+    // the admin and sign-in pages are separate documents next to the app
+    : { outDir: 'dist', rollupOptions: { input: ['index.html', 'admin.html', 'login.html'] } },
   test: { environment: 'jsdom', globals: false },
 }));
