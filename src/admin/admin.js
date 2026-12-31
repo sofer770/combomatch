@@ -10,7 +10,7 @@ import { CV } from '../usage/track.js';
 import { ADMIN_LOCK, fetchAllDaily, getAdminKey, lockToken, setAdminKey, setAdminMode, unlockToken } from '../analytics';
 
 /* הגרסה של הקוד ב-public/stats-apps-script.gs (VER) */
-const SHEET_VER = 1;
+const SHEET_VER = 2;
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const CFG = CV.CFG, SK = 'combomatch:adm';
@@ -26,18 +26,25 @@ const fetchRemote = (c) => post({ action: 'stats', user: c.u, pass: c.p });
 /* מפתח המונה (GoatCounter) שמור מוצפן בסיסמת המנהל: בקוד, או במכשיר הזה אחרי החלפת סיסמה */
 const unlock = (p) => unlockToken(p, CV.st.get('lock') || ADMIN_LOCK);
 const relock = async (p) => { const k = getAdminKey(); if (k) CV.st.set('lock', await lockToken(k, p)); };
+/* למה הכניסה נכשלה: סיסמה שגויה, או תקלה בגיליון */
+let failure = '';
+const BAD = 'שם המשתמש או הסיסמה שגויים';
 async function check(c) {
+  failure = BAD;
   if (CFG.STATS_URL) {
     const r = await fetchRemote(c).catch(() => null);
     if (r && r.ok) { remote = r; if (getAdminKey()) await relock(c.p); else { const k = await unlock(c.p); if (k) setAdminKey(k); } return true; }
     if (r && r.error === 'bad') return false;
+    failure = r && r.error === 'server'
+      ? 'הסיסמה נכונה, אבל הגיליון החזיר שגיאה: ' + r.msg
+      : 'הגיליון לא ענה, ולכן אי אפשר לבדוק את הסיסמה. ייתכן שחסרה הרשאה בקוד הגיליון.';
   }
   if (String(c.u).trim().toLowerCase() !== CV.st.get('adminUser', 'admin').toLowerCase()) return false;
   const k = await unlock(c.p); if (!k) return false;
   setAdminKey(k); return true;
 }
 async function change(c, nu, np) {
-  if (!(await check(c))) return 'שם המשתמש או הסיסמה הנוכחיים שגויים';
+  if (!(await check(c))) return failure === BAD ? 'שם המשתמש או הסיסמה הנוכחיים שגויים' : failure;
   if (CFG.STATS_URL) {
     const r = await post({ action: 'setpass', user: c.u, pass: c.p, newuser: nu, newpass: np }).catch(() => null);
     if (!r || !r.ok) return 'לא ניתן לעדכן את הפרטים בגיליון. בדקו את החיבור ונסו שוב.';
@@ -57,7 +64,7 @@ function pageLogin() {
   $('#lf').onsubmit = async (e) => {
     e.preventDefault(); const c = { u: $('#lu').value.trim(), p: $('#lp').value }, b = $('#lf button'); b.disabled = true; $('#lerr').textContent = '';
     const ok = await check(c); b.disabled = false;
-    if (ok) { sess.set(c); setAdminMode(true); if (!CV.isAdminDevice()) CV.setAdminDevice(true); pageStats(); } else { $('#lerr').textContent = 'שם המשתמש או הסיסמה שגויים'; $('#lp').select(); }
+    if (ok) { sess.set(c); setAdminMode(true); if (!CV.isAdminDevice()) CV.setAdminDevice(true); pageStats(); } else { $('#lerr').textContent = failure; $('#lp').select(); }
   };
 }
 

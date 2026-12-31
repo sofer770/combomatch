@@ -6,7 +6,7 @@
  * עדכון קוד קיים: פריסה ← ניהול פריסות ← עריכה (סמל העיפרון) ← גרסה: "גרסה חדשה" ← פריסה. הכתובת לא משתנה.
  * שם המשתמש ההתחלתי: admin. הסיסמה ההתחלתית נוצרת כשמעתיקים את הקוד מדף המנהל.
  */
-const VER = 1;
+const VER = 2;
 const SHEET = 'events';
 const QUEUE = 'mail_queue';
 const HEAD = ['time', 'day', 'device', 'type', 'a', 'b', 'c'];
@@ -38,7 +38,7 @@ function pass_() {
   if (!p && START_PASS.indexOf('__') < 0) { p = START_PASS; props_().setProperty('ADMIN_PASS', p); }
   return p || '';
 }
-function ok_(u, p) { return !!pass_() && String(u || '').trim().toLowerCase() === user_().toLowerCase() && String(p) === pass_(); }
+function ok_(u, p) { return !!pass_() && String(u || '').trim().toLowerCase() === user_().toLowerCase() && String(p == null ? '' : p).trim() === pass_().trim(); }
 function secret_() {
   let s = props_().getProperty('UNSUB_SECRET');
   if (!s) { s = Utilities.getUuid() + Utilities.getUuid(); props_().setProperty('UNSUB_SECRET', s); }
@@ -101,6 +101,10 @@ function doGet(e) {
 }
 function stats_(d) {
   if (!ok_(d.user, d.pass)) return out_({ ok: false, error: 'bad' });
+  /* הסיסמה נכונה, אבל משהו אחר נכשל (למשל הרשאה שלא אושרה): מחזירים את הסיבה כדי שדף הניהול יציג אותה */
+  try { return statsOut_(); } catch (err) { return out_({ ok: false, error: 'server', msg: String((err && err.message) || err).slice(0, 400) }); }
+}
+function statsOut_() {
   return out_({ ok: true, ver: VER, notify: props_().getProperty('NOTIFY_NEW') !== '0', events: events_(), mail: mailState_() });
 }
 
@@ -304,4 +308,7 @@ function consent_(p) {
 }
 
 /* מריצים פעם אחת מהעורך (בוחרים authorize ולוחצים "הפעלה") כדי לאשר שליחת מיילים */
-function authorize() { MailApp.getRemainingDailyQuota(); ScriptApp.getProjectTriggers(); secret_(); Logger.log('ההרשאות אושרו. נותרו היום ' + MailApp.getRemainingDailyQuota() + ' מיילים.'); }
+function authorize() {
+  /* מבקש את כל ההרשאות שהקוד צריך, גם אם בפעם הקודמת סומנו רק חלק מהן */
+  ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);
+  sheet_(); queue_(); Session.getEffectiveUser().getEmail(); MailApp.getRemainingDailyQuota(); ScriptApp.getProjectTriggers(); secret_(); Logger.log('ההרשאות אושרו. נותרו היום ' + MailApp.getRemainingDailyQuota() + ' מיילים.'); }
