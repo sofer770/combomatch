@@ -19,7 +19,7 @@ import { CV } from '../usage/track.js';
   if (CV.user()) { location.replace(next()); return; }
   CV.visit();
   if (inApp) {
-    const url = location.origin + location.pathname.replace(/login\.html$/, '');
+    const url = location.origin + location.pathname.replace(/login\.html$/, '') + '?src=' + encodeURIComponent(CV.st.get('src') || 'direct');
     act.innerHTML = '<div class="alert"><b>פתחו את הקישור בדפדפן</b><br>הכניסה עם Google לא עובדת בתוך ' + (/Instagram/i.test(ua) ? 'אינסטגרם' : /FBAN|FBAV|FB_IAB|FBIOS/i.test(ua) ? 'פייסבוק' : 'האפליקציה הזו') + '. ' + (isIOS ? 'לחצו על שלוש הנקודות (⋯) ובחרו <b>"פתיחה בדפדפן"</b>.' : 'לחצו על שלוש הנקודות (⋮) ובחרו <b>"פתיחה בדפדפן"</b>.') + '</div>'
       + (/Android/i.test(ua) ? '<a class="btn" href="intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end">פתיחה ב-Chrome</a>' : '')
       + '<button class="btn ghost" id="cp">העתקת הקישור</button>';

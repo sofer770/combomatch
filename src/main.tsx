@@ -34,7 +34,10 @@ if (import.meta.env.PROD && import.meta.env.MODE !== 'single' && 'serviceWorker'
 }
 
 // Sign-in with Google, once it is switched on in src/usage/config.js (same gate as עלה סטודיו).
-if (import.meta.env.MODE !== 'single' && CV.needLogin()) location.replace(`./login.html?next=${encodeURIComponent(location.search + location.hash)}`);
+if (import.meta.env.MODE !== 'single' && CV.needLogin()) {
+  CV.rememberSource();
+  location.replace(`./login.html?next=${encodeURIComponent(location.search + location.hash)}`);
+}
 else trackOpen();
 
 const Router = import.meta.env.MODE === 'single' ? MemoryRouter : HashRouter;

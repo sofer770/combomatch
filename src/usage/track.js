@@ -63,9 +63,11 @@ function source() {
   try { const r = document.referrer && new URL(document.referrer); if (r && r.host && r.host !== location.host && !/accounts\.google/.test(r.host)) return r.host.replace(/^www\.|^m\.|^l\./, ''); } catch (e) { /* */ }
   return 'direct';
 }
+// מקור ההגעה נקבע בביקור הראשון. נקרא גם לפני המעבר לדף הכניסה, כי שם הקישור המקורי (‎?src=...) והאתר המפנה כבר לא זמינים
+function rememberSource() { if (!st.get('src')) st.set('src', source()); }
 // "פתיחה" נספרת לכל היותר פעם ב-10 דקות לכל מכשיר
 function visit() {
-  if (!st.get('src')) st.set('src', source());
+  rememberSource();
   if (isAdminDevice()) return;
   const now = Date.now(), last = st.get('lastOpen', 0); st.set('lastOpen', now);
   if (now - last < 10 * 60 * 1000) return;
@@ -78,4 +80,4 @@ function installed() { if (!st.get('instSeen')) { st.set('instSeen', 1); log('in
 const act = (name) => log('act', name);
 function logout() { st.del('user'); st.del('mailOk'); }
 
-export const CV = { CFG, st, sha, emailHash, isAdminEmail, dayKey, inFrame, signInOn, gateOn, user, needLogin, isAdminDevice, deviceId, devType, isStandalone, log, flush, setAdminDevice, visit, installed, act, logout };
+export const CV = { CFG, st, sha, emailHash, isAdminEmail, dayKey, inFrame, signInOn, gateOn, user, needLogin, isAdminDevice, deviceId, devType, isStandalone, log, flush, setAdminDevice, rememberSource, visit, installed, act, logout };
