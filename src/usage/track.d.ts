@@ -9,6 +9,7 @@ export const CV: {
   isAdminDevice(): boolean;
   setAdminDevice(on: boolean): void;
   log(type: string, a?: string, b?: string, c?: string): void;
+  rememberSource(): void;
   visit(): void;
   installed(): void;
   act(name: string): void;

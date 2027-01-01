@@ -113,7 +113,7 @@ async function aggregate(events, adminHashes) {
   asked.forEach((em) => { if (users[em]) users[em].asked = true; });
   return { D, devs, srcDev, users, acts, devTypes, first: first === Infinity ? Date.now() : first };
 }
-const SRC_HE = { direct: 'קישור ישיר (וואטסאפ, הודעה, מועדפים)', facebook: 'פייסבוק', 'facebook.com': 'פייסבוק', instagram: 'אינסטגרם', 'instagram.com': 'אינסטגרם', google: 'Google', 'google.com': 'חיפוש Google', 'google.co.il': 'חיפוש Google', whatsapp: 'וואטסאפ', newsletter: 'ניוזלטר', youtube: 'יוטיוב', 'youtube.com': 'יוטיוב', 'el-habriut.co.il': 'אתר המרכז לבריאות טבעית' };
+const SRC_HE = { direct: 'קישור ישיר (בלי סימון מקור)', facebook: 'פייסבוק', 'facebook.com': 'פייסבוק', instagram: 'אינסטגרם', 'instagram.com': 'אינסטגרם', google: 'Google', 'google.com': 'חיפוש Google', 'google.co.il': 'חיפוש Google', whatsapp: 'וואטסאפ', newsletter: 'ניוזלטר', youtube: 'יוטיוב', 'youtube.com': 'יוטיוב', 'el-habriut.co.il': 'אתר המרכז לבריאות טבעית' };
 const ACT_HE = { check: 'בדיקות צירוף', saveMeal: 'ארוחות שנשמרו', ownFood: 'מזונות אישיים שנוספו', export: 'ייצוא ל-PDF', share: 'שיתופים' };
 const ST_HE = { new: 'חדש', act: 'פעיל', off: 'לא פעיל' };
 const DAY = 864e5;
@@ -317,7 +317,7 @@ async function pageStats(force) {
   <div class="box tblw"><table><thead><tr><th>תאריך</th><th>מבקרים</th><th>חדשים</th><th>פתיחות</th><th>מהאייקון</th><th>התקנות</th><th>נרשמו</th></tr></thead><tbody>
   ${days30.filter((d) => d >= firstDay).map((d) => { const x = A.D[d] || Z(); return `<tr${d === today ? ' class="today"' : ''}><td>${fmtDay(d)}</td><td>${x.old ? '-' : x.vis.size + ' ' + bar(x.vis.size, visMax)}</td><td>${x.old ? '-' : x.neu}</td><td>${x.opens}</td><td>${x.old ? '-' : x.icon}</td><td>${x.inst}</td><td>${x.reg}</td></tr>`; }).join('')}
   </tbody></table></div>
-  <p class="muted small"><b>איך סופרים:</b> כל מכשיר מקבל מזהה אקראי ואנונימי. לא נשמרים כתובות IP או המזונות שנבדקו. "מבקר" הוא מכשיר שפתח את האפליקציה. "פתיחה" נספרת לכל היותר פעם ב-10 דקות לכל מכשיר. "התקנה" היא הפעם הראשונה שמכשיר פתח את האפליקציה מהאייקון במסך הבית (או אישר התקנה). "מקור" נקבע בביקור הראשון של המכשיר: לפי הקישור (למשל ‎?src=facebook‎) או לפי האתר שממנו הגיעו. וואטסאפ והודעות לא מוסרים את המקור, ולכן נספרים כ"קישור ישיר". "נרשמו" הם מי שנכנסו עם Google בפעם הראשונה באותו יום. מכשירי מנהל וחשבון המנהל לא נספרים. בימים שלפני חיבור הגיליון מוצגות רק הפתיחות וההתקנות מהמונה הקודם, והשאר מסומן ב-"-".</p>
+  <p class="muted small"><b>איך סופרים:</b> כל מכשיר מקבל מזהה אקראי ואנונימי. לא נשמרים כתובות IP או המזונות שנבדקו. "מבקר" הוא מכשיר שפתח את האפליקציה. "פתיחה" נספרת לכל היותר פעם ב-10 דקות לכל מכשיר. "התקנה" היא הפעם הראשונה שמכשיר פתח את האפליקציה מהאייקון במסך הבית (או אישר התקנה). "מקור" נקבע בביקור הראשון של המכשיר: לפי הקישור (למשל ‎?src=facebook‎) או לפי האתר שממנו הגיעו. וואטסאפ והודעות לא מוסרים את המקור, ולכן בוואטסאפ משתפים קישור שמסתיים ב-‎?src=whatsapp‎. בלי הסימון הם נספרים כ"קישור ישיר". "נרשמו" הם מי שנכנסו עם Google בפעם הראשונה באותו יום. מכשירי מנהל וחשבון המנהל לא נספרים. בימים שלפני חיבור הגיליון מוצגות רק הפתיחות וההתקנות מהמונה הקודם, והשאר מסומן ב-"-".</p>
   <h2>נרשמים</h2>
   <div class="kpis k3">${kpi(users.length, 'נרשמו בסך הכול')}${kpi(users.filter((u) => in7.has(u.firstDay)).length, 'נרשמו ב-7 הימים האחרונים')}${kpi(users.filter((u) => in30.has(u.firstDay)).length, 'נרשמו ב-30 הימים האחרונים')}</div>
   <div class="box">
